@@ -1,0 +1,460 @@
+/* AnimeLab - CSS educativo */
+/* Tip: abre este archivo para que los alumnos identifiquen variables, layout y media queries */
+
+:root {
+  
+  --bg: #0a0a0a;         
+  --card: #1c1c1c;       
+  --text: #ffeb3b;       
+  --accent: #ff6f00;     
+  --accent-2: #ff3d00;   
+  --glass: rgba(255,255,255,0.08);
+  --radius: 12px;
+  --gap: 1rem;
+}
+
+.light {
+  
+  --bg: #fff8e1;         
+  --card: #ffe0b2;       
+  --text: #1a1a1a;       
+  --accent: #ff6f00;     
+  --accent-2: #ff3d00;   
+  --glass: rgba(0,0,0,0.04);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: all 0.4s ease;
+}
+
+.card{ 
+  background:linear-gradient(180deg,var(--card), rgba(0,0,0,0.1)); 
+  padding:1rem; 
+  border-radius:var(--radius); 
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35); 
+  text-align:center; 
+}
+
+.card {
+  transform: scale(0.95);
+  opacity: 0;
+  animation: cardAppear 0.6s ease forwards;
+}
+
+@keyframes cardAppear {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cardAppear {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.card-grid .card:nth-child(1) { animation-delay: 0.1s; }
+.card-grid .card:nth-child(2) { animation-delay: 0.2s; }
+.card-grid .card:nth-child(3) { animation-delay: 0.3s; }
+.card-grid .card:nth-child(4) { animation-delay: 0.4s; }
+.card-grid .card:nth-child(5) { animation-delay: 0.5s; }
+.card-grid .card:nth-child(6) { animation-delay: 0.6s; }
+
+.btn:hover {
+  animation: btnBounce 0.4s ease;
+}
+
+@keyframes btnBounce {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+
+.site-header {
+  padding: 0.6rem 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(6px);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.main-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.25rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+  background: var(--glass);
+}
+
+/* Theme button */
+.theme-btn{ margin-left:0.5rem; background:transparent; border:1px solid rgba(255,255,255,0.06); padding:0.4rem; border-radius:10px; cursor:pointer; }
+
+/* Hero */
+.hero{ padding:2rem 1rem; text-align:center; }
+.hero h2{ margin:0 0 0.5rem 0; font-size:2rem; color:var(--accent-2); }
+.quick-actions{ margin-top:1rem; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; }
+
+/* Buttons */
+.btn{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); border:none; color:#fff; padding:0.6rem 0.9rem; border-radius:10px; cursor:pointer; }
+.btn-outline{ background:transparent; border:1px solid rgba(255,255,255,0.08); color:var(--muted); padding:0.5rem 0.8rem; }
+.btn:active{ transform:translateY(1px); }
+
+/* Cards */
+.cards h3{ color:var(--accent); }
+.card-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:var(--gap); margin-top:1rem; }
+.card{ background:linear-gradient(180deg,var(--card), rgba(0,0,0,0.1)); padding:1rem; border-radius:var(--radius); box-shadow: 0 6px 18px rgba(0,0,0,0.35); text-align:center; }
+.avatar{
+  height:100px;        
+  width:100px;
+  margin:0 auto 0.6rem auto;
+  border-radius:12px;  
+  overflow: hidden;     
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.avatar-1{ 
+  background-image: url("../assets/bulma-dragon-ball.webp") }
+.avatar-2{ 
+  background-image: url("../assets/b80495921cd22e846f9782b8f83eeca7afffb5dc2f15ba7f4942d28f04f3456e._SX1080_FMjpg_.jpg") }
+.avatar-3{ 
+  background-image: url("../assets/IMG_20180718_110933-750x422.jpg") }
+.avatar-4 {
+  background-image: url("../assets/Dragon-Ball-Por-que-las-personas-le-dicen-Son-a-Goku-1.jpg");
+}
+
+.avatar-news {
+  height: 120px;
+  width: 100%;
+  background-size: cover !important;
+  background-position: center !important;
+  border-radius: 10px;
+  margin-bottom: 0.6rem;
+}
+
+.news-date {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 320px;
+  border-radius: 14px;
+  animation: zoomIn 0.3s ease;
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content {
+  background: #000;          
+  color: #fff;               
+  padding: 20px;
+  width: 320px;
+  border-radius: 14px;
+  animation: zoomIn 0.3s ease;
+  border: 2px solid #fff;    
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;              
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.thumb {
+  background: var(--card);
+  padding: 0.6rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.thumb img {
+  max-width: 100%;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.thumb p {
+  margin-top: 0.4rem;
+  opacity: 0.75;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.thumb:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.thumb:hover img {
+  transform: scale(1.15);
+}
+
+.thumb:hover p {
+  display: block;
+}
+
+/* Gallery */
+.gallery-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:0.8rem; margin-top:0.8rem; }
+.thumb{ background:var(--card); padding:0.6rem; border-radius:10px; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+.thumb img{ max-width:100%; height:140px; object-fit:contain; border-radius:8px; }
+
+/* Form */
+.form{ display:grid; gap:0.6rem; max-width:520px; }
+.form label{ display:block; color:var(--muted); font-size:0.95rem; }
+.form input, .form textarea{ width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit; }
+
+.input-error {
+  border: 2px solid #ff3d00; 
+}
+
+.input-success {
+  border: 2px solid #4caf50; 
+}
+
+.error-message {
+  color: #ff3d00;
+  font-size: 0.85rem;
+  display: none;
+  margin-top: 0.25rem;
+}
+
+.success-message {
+  color: #4caf50;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  display: none;
+  text-align: center;
+
+}
+
+/* Footer */
+.site-footer{ padding:1rem 0; text-align:center; color:var(--muted); font-size:0.9rem; }
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.social img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.social img:hover {
+  transform: scale(1.2);
+  filter: brightness(1.5);
+}
+
+/* Lightbox */
+.lightbox{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.7); z-index:60; }
+.lightbox img{ max-width:90%; max-height:80%; border-radius:12px; box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+
+/* Responsive */
+@media (max-width:720px){
+  .nav-list{ display:none; position:absolute; right:1rem; top:64px; background:var(--card); padding:0.6rem; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.35); flex-direction:column; }
+  .nav-list.show{ display:flex; }
+  .nav-toggle{ display:inline-block; }
+  
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  width: 30px;
+  height: 22px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--text);
+  margin: 5px 0;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.nav-list {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-list.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width:720px){
+  .nav-toggle { display: block; }
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 1rem;
+    top: 60px;
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+  }
+  .nav-list.show {
+    pointer-events: auto;
+  }
+  .nav-list li {
+    margin: 0.5rem 0;
+  }
+}
+
+.music-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.music-controls .btn {
+  font-size: 1.1rem;
+  padding: 0.5rem 0.8rem;
+}
+/* Modal simple */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--accent-2);
+}
+
+}

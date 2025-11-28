@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AnimeLab - Aprendiendo HTML, CSS y JavaScript</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<!-- Botón Acerca de -->
+<button id="aboutBtn" class="btn btn-outline">Acerca de</button>
+
+<!-- Modal simple -->
+<div id="aboutModal" class="modal">
+  <div class="modal-content">
+    <span id="closeAbout" class="close">&times;</span>
+    <h2>Acerca de AnimeLab</h2>
+    <p>Desarrolladores: Jesus Eduardo Chan Cohuo</p>
+    <p>Grupo: TTD-4A</p>
+    <p>Asignatura: DESARROLLO WEB</p>
+    <p>Proyecto: Mejorando un sitio Web dinámico</p>
+  </div>
+</div>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">AnimeLab</h1>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" title="Abrir/Cerrar menú">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Inicio</a></li>
+          <li><a href="#characters" class="nav-link">Personajes</a></li>
+          <li><a href="#gallery" class="nav-link">Galería</a></li>
+          <li><a href="#contact" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+      <button id="themeBtn" class="theme-btn" title="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <h2>Bienvenidos a AnimeLab</h2>
+      <p>Este sitio sirve para que los estudiantes evalúen la integración de <strong>HTML</strong>, <strong>CSS</strong> y <strong>JavaScript</strong>.</p>
+      <div class="quick-actions">
+        <button id="showHint" class="btn">Ver pista (JS)</button>
+        <button onclick="document.querySelector('#gallery').scrollIntoView({behavior:'smooth'})" class="btn">Ir a Galería</button>
+      </div>
+    </section>
+
+    <section id="characters" class="container cards">
+      <h3>Personajes destacados</h3>
+      <div class="card-grid">
+        <article class="card">
+          <div class="avatar avatar-1" aria-hidden="true"></div>
+          <h4>Bulma</h4>
+          <p>Científica brillante y heredera de Capsule Corp.</p>
+          <button class="btn btn-outline" onclick="showProfile('Bulma')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <div class="avatar avatar-2" aria-hidden="true"></div>
+          <h4>Broly</h4>
+          <p>Saiyajin con un poder descomunal.</p>
+          <button class="btn btn-outline" onclick="showProfile('Broly')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <div class="avatar avatar-3" aria-hidden="true"></div>
+          <h4>Kefla</h4>
+          <p>Fusión de Caulifla y Kale del universo 6.</p>
+          <button class="btn btn-outline" onclick="showProfile('Kefla')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <div class="avatar avatar-4" aria-hidden="true"></div>
+          <h4>Goku</h4>
+          <p>Saiyajin criado en la tierra.</p>
+          <button class="btn btn-outline" onclick="showProfile('Goku')">Ver Perfil</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <h3>Galería</h3>
+      <p>Haz click en cualquier "tarjeta" para abrir una vista más grande.</p>
+      <div class="gallery-grid">
+        <figure class="thumb" onclick="openLightbox('assets/thumb1.svg')">
+          <img src="assets/Torneo_cielo_verde.webp" alt="Ilustración 1" />
+          <figcaption>Goku peleando y superando sus límites</figcaption>
+        </figure>
+        <figure class="thumb" onclick="openLightbox('assets/thumb2.svg')">
+          <img src="assets/casa-kame-de-dragon-ball-3963.jpg" alt="Ilustración 2" />
+          <figcaption>El mejor lugar para descansar</figcaption>
+        </figure>
+        <figure class="thumb" onclick="openLightbox('assets/thumb3.svg')">
+          <img src="assets/RVKSP5M6BVMUFANOXMNTH3F3QQ.avif" alt="Ilustración 3" />
+          <figcaption>Aquí es donde Vegeta vive</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="news" class="container cards">
+      <h3>Próximos Estrenos</h3>
+      <div class="card-grid">
+        <article class="card">
+          <div class="avatar avatar-news" style="background-image:url('assets/91uePmLpg0L.jpg');" aria-hidden="true"></div>
+          <h4>Dragon Ball Super: Nueva Saga</h4>
+          <p class="news-date">Fecha: 20 de diciembre, 2025</p>
+          <p>Goku y sus amigos enfrentarán nuevos enemigos que desafiarán sus límites.</p>
+          <button class="btn btn-outline" onclick="showNews('news1')">Leer más</button>
+        </article>
+
+        <article class="card">
+          <div class="avatar avatar-news" style="background-image:url('assets/maxresdefault.jpg');" aria-hidden="true"></div>
+          <h4>Dragon Ball Super: Goku Se Rebela</h4>
+          <p class="news-date">Fecha: 5 de enero, 2026</p>
+          <p>Un nuevo poder despierta en Goku y hace que pueda hacerle frente a los más poderosos.</p>
+          <button class="btn btn-outline" onclick="showNews('news2')">Leer más</button>
+        </article>
+
+        <article class="card">
+          <div class="avatar avatar-news" style="background-image:url('assets/hq720.jpg');" aria-hidden="true"></div>
+          <h4>Dragon Ball Super: El Reencuentro</h4>
+          <p class="news-date">Fecha: 12 de febrero, 2026</p>
+          <p>Goku finalmente se encuentra con su padre, quien por mucho tiempo había estado muerto, con las esferas del dragon pudieron reencontrarse nuevamente.</p>
+          <button class="btn btn-outline" onclick="showNews('news3')">Leer más</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modal para noticias -->
+    <div id="newsModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeNewsModal()">&times;</span>
+        <h2 id="newsTitle"></h2>
+        <p id="newsDate"></p>
+        <p id="newsDescription"></p>
+      </div>
+    </div>
+
+    <section id="contact" class="container">
+      <h3>Contacto</h3>
+      <form id="contactForm" class="form">
+        <label>Nombre
+          <input type="text" name="name" id="name" required />
+          <span class="error-message" id="nameError"></span>
+        </label>
+        <label>Correo
+          <input type="email" name="email" id="email" required />
+          <span class="error-message" id="emailError"></span>
+        </label>
+        <label>Mensaje
+          <textarea name="message" id="message" rows="4" required></textarea>
+          <span class="error-message" id="messageError"></span>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Enviar</button>
+          <button type="reset" class="btn btn-outline">Limpiar</button>
+          <span class="success-message" id="successMessage"></span>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer container">
+    <p>AnimeLab • Proyecto educativo — HTML • CSS • JavaScript</p>
+    <p class="small">Abre el proyecto en Visual Studio Code para editar los archivos en /css, /js y /assets.</p>
+    <p>© <span id="currentYear"></span> AnimeLab. Todos los derechos reservados.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com" target="_blank" class="social"><img src="assets/Instagram_icon.png.webp" alt="Instagram"></a>
+      <a href="https://youtube.com" target="_blank" class="social"><img src="assets/Youtube_logo.png" alt="YouTube"></a>
+      <a href="https://facebook.com" target="_blank" class="social"><img src="assets/Facebook_Logo_(2019).png" alt="Facebook"></a>
+      <a href="https://x.com" target="_blank" class="social"><img src="assets/X_icon.svg.png" alt="X"></a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" alt="Vista ampliada" />
+  </div>
+
+  <script src="js/main.js"></script>
+
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeProfileModal()">&times;</span>
+      <h2 id="modalName"></h2>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" src="assets/Dragon Ball Rap.mp3"></audio>
+  <div class="music-controls">
+    <button id="musicBtn" class="btn">🎵 Reproducir</button>
+    <button id="muteBtn" class="btn">🔇</button>
+  </div>
+
+</body>
+</html>
